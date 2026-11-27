@@ -3,15 +3,11 @@
 /* PERSONALIZE HERE. These values are public: never put passwords or secrets here.
  * email: your public address, e.g. "yourname@example.com" (replace, don't use this example).
  * whatsapp: country code + number, digits only (no +, spaces or leading local zero).
- * cvUrl: relative path to your final PDF, e.g. "assets/my-cv.pdf".
- * Set cvIsStarter to false after replacing the supplied starter profile.
  */
 const SITE = {
   email: "3c.creativedesign@gmail.com",
   whatsapp: "60173431347",
-  whatsappMessage: "Hi 3c Creative Design, I would like to discuss a design project.",
-  cvUrl: "assets/3c-creative-design-cv.pdf",
-  cvIsStarter: true
+  whatsappMessage: "Hi 3c Creative Design, I would like to discuss a design project."
 };
 
 document.documentElement.classList.add("js");
@@ -31,7 +27,7 @@ nav.addEventListener("click", event => {
   if (!link) return;
   setMenu(false);
   // Put keyboard focus in the chosen section rather than in the now-hidden menu.
-  if (window.matchMedia("(max-width: 760px)").matches) {
+  if (window.matchMedia("(max-width: 1100px)").matches) {
     const section = document.querySelector(link.getAttribute("href"));
     if (section) { section.setAttribute("tabindex", "-1"); section.focus({ preventScroll: true }); }
   }
@@ -42,7 +38,7 @@ document.addEventListener("keydown", event => {
 document.addEventListener("click", event => {
   if (!event.target.closest(".site-header") && menuToggle.getAttribute("aria-expanded") === "true") setMenu(false);
 });
-window.matchMedia("(min-width: 761px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
+window.matchMedia("(min-width: 1101px)").addEventListener("change", event => { if (event.matches) setMenu(false); });
 
 // Gallery filtering uses real buttons; hidden cards leave the accessibility tree.
 const filters = document.querySelector(".filters");
@@ -56,57 +52,105 @@ filters.addEventListener("click", event => {
   filters.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
   cards.forEach(card => { card.hidden = category !== "all" && card.dataset.category !== category; });
   const count = cards.filter(card => !card.hidden).length;
-  filterStatus.textContent = `Showing ${count} ${category === "all" ? "" : category + " "}project placeholder${count === 1 ? "" : "s"}.`;
+  filterStatus.textContent = `Showing ${count} ${category === "all" ? "" : category + " "}project collection${count === 1 ? "" : "s"}.`;
 });
 
-// Case-study content lives in HTML once. The modal reuses it, avoiding duplicate editing.
+// Gallery content is sourced from the HTML albums, which remain usable without JavaScript.
 const dialog = document.querySelector("#project-dialog");
 let dialogOpener = null;
-function closeCase() { dialog.close(); }
-document.querySelectorAll("[data-case]").forEach(link => {
-  link.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    const source = document.querySelector(link.getAttribute("href"));
-    if (!source || typeof dialog.showModal !== "function") { if (source) source.open = true; return; }
-    event.preventDefault();
-    dialogOpener = link;
+let galleryImages = [];
+let galleryIndex = 0;
+const galleryImage = document.querySelector("#dialog-image");
+const galleryThumbs = document.querySelector("#gallery-thumbs");
+const supportsDialog = typeof dialog.showModal === "function";
+if (supportsDialog) document.documentElement.classList.add("gallery-ready");
+function showImage(index) {
+  galleryIndex = (index + galleryImages.length) % galleryImages.length;
+  const selected = galleryImages[galleryIndex];
+  galleryImage.src = selected.src;
+  galleryImage.alt = selected.alt;
+  galleryImage.width = selected.width;
+  galleryImage.height = selected.height;
+  document.querySelector("#gallery-count").textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
+  document.querySelector("#gallery-caption").textContent = selected.alt;
+  galleryThumbs.querySelectorAll("button").forEach((button, i) => button.setAttribute("aria-pressed", String(i === galleryIndex)));
+}
+function openGallery(source, opener) {
+  dialogOpener = opener;
+  galleryImages = [...source.querySelectorAll("[data-gallery-image]")].map(link => {
     const image = link.querySelector("img");
-    document.querySelector("#dialog-image").src = image.getAttribute("src");
-    document.querySelector("#dialog-image").alt = image.alt;
-    document.querySelector("#dialog-title").textContent = link.querySelector("h3").textContent;
-    document.querySelector("#dialog-category").textContent = source.querySelector("summary>span").textContent;
-    document.querySelector("#dialog-body").replaceChildren(source.querySelector(".case-body").cloneNode(true));
-    dialog.showModal();
-    document.body.classList.add("modal-open");
-    dialog.scrollTop = 0;
-    dialog.querySelector(".dialog-close").focus();
+    return {src:link.getAttribute("href"), thumb:image.getAttribute("src"), alt:image.alt, width:image.width, height:image.height};
   });
+  if (!galleryImages.length) return;
+  document.querySelector("#dialog-title").textContent = source.dataset.title;
+  document.querySelector("#dialog-category").textContent = source.dataset.folder;
+  galleryThumbs.replaceChildren();
+  galleryImages.forEach((item,index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", `Show image ${index+1}: ${item.alt}`);
+    const image = document.createElement("img");
+    image.src = item.thumb; image.alt = ""; image.loading = "lazy";
+    image.width = item.width; image.height = item.height;
+    button.append(image);
+    button.addEventListener("click", () => showImage(index));
+    galleryThumbs.append(button);
+  });
+  showImage(0);
+  if (!dialog.open) dialog.showModal();
+  document.body.classList.add("modal-open");
+  dialog.scrollTop = 0;
+  dialog.querySelector(".dialog-close").focus();
+}
+document.querySelectorAll("[data-project]").forEach(link => link.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  const source = document.querySelector(link.getAttribute("href"));
+  if (!supportsDialog) { source.open = true; return; }
+  event.preventDefault();
+  openGallery(source,link);
+}));
+document.querySelector("#gallery-prev").addEventListener("click", () => showImage(galleryIndex-1));
+document.querySelector("#gallery-next").addEventListener("click", () => showImage(galleryIndex+1));
+dialog.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault(); showImage(galleryIndex + (event.key === "ArrowLeft" ? -1 : 1));
+  }
 });
-dialog.querySelector(".dialog-close").addEventListener("click", closeCase);
+dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => {
   const bounds = dialog.getBoundingClientRect();
-  if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) closeCase();
+  if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
 });
 dialog.addEventListener("close", () => {
   document.body.classList.remove("modal-open");
-  if (dialogOpener) dialogOpener.focus({ preventScroll: true });
+  if (dialogOpener && !dialogOpener.closest("[hidden]")) dialogOpener.focus({preventScroll:true});
 });
-dialog.querySelector(".dialog-contact").addEventListener("click", () => {
-  closeCase();
-  // The native close event restores the opener first; then focus the destination.
-  requestAnimationFrame(() => {
-    const contact = document.querySelector("#contact");
-    contact.setAttribute("tabindex", "-1");
-    contact.focus({ preventScroll: true });
-  });
-});
-function revealHashCase() {
-  const id = window.location.hash.slice(1);
-  const target = document.getElementById(id);
-  if (target && target.matches("details.case-item")) target.open = true;
+function revealHash() {
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (!target) return;
+  if (target.matches("details.case-item")) target.open = true;
+  if (target.matches("details.portfolio-album")) {
+    if (supportsDialog) openGallery(target,document.querySelector(`[href="#${target.id}"]`));
+    else target.open = true;
+  }
 }
-revealHashCase();
-window.addEventListener("hashchange", revealHashCase);
+revealHash();
+window.addEventListener("hashchange", revealHash);
+
+// Always show Malaysia time, irrespective of the visitor's local time zone.
+const klClock = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kuala_Lumpur", hour:"2-digit", minute:"2-digit",hour12:false});
+function updateClocks() {
+  const now = new Date();
+  document.querySelectorAll("[data-kl-time]").forEach(clock => {
+    clock.dateTime = now.toISOString();
+    clock.textContent = `${klClock.format(now)} MYT`;
+    clock.title = "Kuala Lumpur · Malaysia Time (UTC+8)";
+  });
+}
+updateClocks();
+setInterval(updateClocks, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) updateClocks(); });
 
 // Real destinations are only enabled when supplied. No fake contact details.
 const contactNote = document.querySelector("#contact-note");
@@ -137,10 +181,6 @@ document.querySelectorAll("[data-whatsapp-link]").forEach(link => {
 if (hasEmail && hasWhatsApp) contactNote.textContent = "Email opens your mail app. WhatsApp opens in a new tab.";
 else if (hasEmail) contactNote.textContent = "Email opens your mail app. WhatsApp details are being added.";
 else if (hasWhatsApp) contactNote.textContent = "WhatsApp opens in a new tab. Email details are being added.";
-document.querySelectorAll("[data-cv-link]").forEach(link => { link.href = SITE.cvUrl; });
-document.querySelectorAll("[data-cv-note]").forEach(note => {
-  note.textContent = SITE.cvIsStarter ? "PDF · Starter profile; full career history to be added." : "PDF · Curriculum vitae";
-});
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 // Mark the current section without adding scroll listeners or hiding content.
