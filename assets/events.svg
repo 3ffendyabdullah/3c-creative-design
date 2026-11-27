@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760"><defs>
+<linearGradient id="bg" x2="0" y2="1"><stop stop-color="#363b32"/><stop offset="1" stop-color="#181c18"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#343b30"/><stop offset="1" stop-color="#1c201b"/></linearGradient>
+<linearGradient id="white"><stop stop-color="#aeb2a4"/><stop offset=".45" stop-color="#f2f1e6"/><stop offset="1" stop-color="#d5d9c9"/></linearGradient>
+<linearGradient id="lime"><stop stop-color="#879e35"/><stop offset=".48" stop-color="#d5fa55"/><stop offset="1" stop-color="#b3d943"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#7b8370"/><stop offset="1" stop-color="#424b3c"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#b5c58a" stop-opacity=".2"/><stop offset="1" stop-color="#b5c58a" stop-opacity="0"/></radialGradient>
+<filter id="shadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs><rect width="1000" height="760" fill="#a7afa0"/><path d="M0 470L1000 400V760H0Z" fill="#929e86"/><path d="M0 470L1000 400" stroke="#ffffff" stroke-opacity=".15"/><ellipse cx="520" cy="615" rx="330" ry="55" fill="#151c12" opacity=".22" filter="url(#shadow)"/><path d="M365 235h330v310h-48V283H413v262h-48Z" fill="#65784c" transform="translate(25 -15)"/><path d="M365 235h330v310h-48V283H413v262h-48Z" fill="#9baa89"/><path d="M315 200h410v350h-48V248H363v302h-48Z" fill="#65784c" transform="translate(30 -15)"/><path d="M315 200h410v350h-48V248H363v302h-48Z" fill="#b8c7a2"/><path d="M245 150h510v420h-48V198H293v372h-48Z" fill="#65784c" transform="translate(35 -15)"/><path d="M245 150h510v420h-48V198H293v372h-48Z" fill="url(#lime)"/><path d="M293 570l141-72h200l73 72-82 110H180Z" fill="#d9dfce"/><text x="365" y="182" fill="#354822" font-family="Arial" font-size="15" letter-spacing="6">AN OPEN INVITATION</text></svg>

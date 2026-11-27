@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="920" viewBox="0 0 800 920"><defs>
+<linearGradient id="bg" x2="0" y2="1"><stop stop-color="#363b32"/><stop offset="1" stop-color="#181c18"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#343b30"/><stop offset="1" stop-color="#1c201b"/></linearGradient>
+<linearGradient id="white"><stop stop-color="#aeb2a4"/><stop offset=".45" stop-color="#f2f1e6"/><stop offset="1" stop-color="#d5d9c9"/></linearGradient>
+<linearGradient id="lime"><stop stop-color="#879e35"/><stop offset=".48" stop-color="#d5fa55"/><stop offset="1" stop-color="#b3d943"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#7b8370"/><stop offset="1" stop-color="#424b3c"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#b5c58a" stop-opacity=".2"/><stop offset="1" stop-color="#b5c58a" stop-opacity="0"/></radialGradient>
+<filter id="shadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs><rect width="800" height="920" fill="#333b30"/><path d="M0 720L800 570V920H0Z" fill="#414c37"/><ellipse cx="400" cy="725" rx="250" ry="45" fill="#10190d" opacity=".7" filter="url(#shadow)"/>
+<path d="M190 655l75-43h360v70l-75 43H190Z" fill="#77856a"/><path d="M190 655h360v70H190Z" fill="#a6b399"/><path d="M190 655l75-43h360l-75 43Z" fill="#d9dfcd"/>
+<path d="M240 620V380a140 140 0 0 1 280 0v240h-65V380a75 75 0 0 0-150 0v240Z" fill="#7c8c6a" transform="translate(56 -25)"/>
+<path d="M240 620V380a140 140 0 0 1 280 0v240h-65V380a75 75 0 0 0-150 0v240Z" fill="url(#white)"/>
+<circle cx="450" cy="190" r="80" fill="url(#lime)"/>
+<path d="M420 557a70 25 0 0 0 140 0v86a70 25 0 0 1-140 0Z" fill="url(#lime)"/><ellipse cx="490" cy="557" rx="70" ry="25" fill="#e2ff8a"/>
+<text x="60" y="85" fill="#d9e4c7" font-family="Arial" font-size="14" letter-spacing="5">FORM FOLLOWS CURIOSITY.</text></svg>
