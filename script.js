@@ -7,7 +7,7 @@
 const SITE = {
   email: "3c.creativedesign@gmail.com",
   whatsapp: "60173431347",
-  whatsappMessage: "Hi 3c Creative Design, I would like to discuss a design project."
+  whatsappMessage: "Hi 3c Design, I would like to discuss a design project."
 };
 
 document.documentElement.classList.add("js");
@@ -174,7 +174,7 @@ document.querySelectorAll("[data-whatsapp-link]").forEach(link => {
     link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(SITE.whatsappMessage)}`;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", "Chat with 3c Creative Design on WhatsApp (opens in a new tab)");
+    link.setAttribute("aria-label", "Chat with 3c Design on WhatsApp (opens in a new tab)");
     link.removeAttribute("aria-disabled");
   } else link.addEventListener("click", explainUnavailable);
 });
@@ -196,4 +196,25 @@ if ("IntersectionObserver" in window) {
     }
   }, { rootMargin: "-15% 0px -65% 0px", threshold: 0 });
   document.querySelectorAll("main section[id]").forEach(section => observer.observe(section));
+}
+
+// Muted inline playback is compatible with browser autoplay policies.
+// Native controls remain available if the browser blocks autoplay.
+const featuredVideo = document.querySelector("#featured-video");
+if (featuredVideo) {
+  featuredVideo.muted = true;
+  featuredVideo.defaultMuted = true;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function applyMotionPreference() {
+    if (motionPreference.matches) {
+      featuredVideo.autoplay = false;
+      featuredVideo.pause();
+    } else {
+      featuredVideo.autoplay = true;
+      const playback = featuredVideo.play();
+      if (playback) playback.catch(() => { /* Visitor can use the visible Play control. */ });
+    }
+  }
+  applyMotionPreference();
+  motionPreference.addEventListener("change", applyMotionPreference);
 }
