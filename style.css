@@ -38,3 +38,13 @@
 .specialty-strip{background:#333633;border-color:#4c504b;color:#fff}
 .specialty-strip span,.specialty-strip span[aria-hidden]{color:#fff}
 @media(max-width:760px){.hero-video figcaption{padding:14px 18px;flex-direction:column;gap:6px}.hero-video figcaption>span:first-child{display:block}}
+
+/* Fixed featured section: fit the entire picture inside the existing wide layout. */
+.hero-visual.hero-video{height:auto;max-height:none;background:#000}
+.featured-video-frame{position:relative;width:100%;aspect-ratio:2.1;background:#000}
+.hero-video .featured-video-frame video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:none;object-fit:contain;object-position:center;transform:none;background:#000}
+.hero-video figcaption,.hero-foot,.specialty-strip{background:#000;color:#fff;border-color:#000}
+.hero-foot{padding:20px 24px;margin-bottom:30px}
+.hero-foot span,.specialty-strip span,.specialty-strip span[aria-hidden]{color:#fff}
+.video-play-sound{display:block;margin:16px 24px;padding:12px 20px;min-height:44px;border:0;border-radius:3px;background:var(--lime);color:#20211f;font:inherit;cursor:pointer}
+@media(max-width:760px){.featured-video-frame{aspect-ratio:1.5}.hero-foot{padding:16px 18px}}

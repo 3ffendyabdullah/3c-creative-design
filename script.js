@@ -198,22 +198,27 @@ if ("IntersectionObserver" in window) {
   document.querySelectorAll("main section[id]").forEach(section => observer.observe(section));
 }
 
-// Muted inline playback is compatible with browser autoplay policies.
-// Native controls remain available if the browser blocks autoplay.
+
+// Attempt playback with sound. Never silently switch back to muted playback.
 const featuredVideo = document.querySelector("#featured-video");
-if (featuredVideo) {
-  featuredVideo.muted = true;
-  featuredVideo.defaultMuted = true;
+const soundPlayButton = document.querySelector(".video-play-sound");
+if (featuredVideo && soundPlayButton) {
+  featuredVideo.removeAttribute("muted");
+  featuredVideo.muted = false;
+  featuredVideo.defaultMuted = false;
+  const status = document.querySelector(".video-play-status");
+  async function playWithSound() {
+    featuredVideo.muted = false;
+    try { await featuredVideo.play(); soundPlayButton.hidden = true; status.textContent = ""; }
+    catch { soundPlayButton.hidden = false; status.textContent = "Press Play video with sound to start playback."; }
+  }
+  soundPlayButton.addEventListener("click", playWithSound);
+  featuredVideo.addEventListener("play", () => { soundPlayButton.hidden = true; status.textContent = ""; });
+  featuredVideo.addEventListener("error", () => { status.textContent = "The video could not load. Please refresh the page."; });
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   function applyMotionPreference() {
-    if (motionPreference.matches) {
-      featuredVideo.autoplay = false;
-      featuredVideo.pause();
-    } else {
-      featuredVideo.autoplay = true;
-      const playback = featuredVideo.play();
-      if (playback) playback.catch(() => { /* Visitor can use the visible Play control. */ });
-    }
+    if (motionPreference.matches) { featuredVideo.autoplay = false; featuredVideo.pause(); soundPlayButton.hidden = false; }
+    else { featuredVideo.autoplay = true; playWithSound(); }
   }
   applyMotionPreference();
   motionPreference.addEventListener("change", applyMotionPreference);
