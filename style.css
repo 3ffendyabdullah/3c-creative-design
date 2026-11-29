@@ -62,3 +62,20 @@ body{font-weight:500;font-synthesis:none}h1,h2{font-family:ReferenceDisplay,'Ari
 @media(max-width:760px){:root{--gutter:22px}.hero h1{font-size:clamp(5.5rem,29vw,15rem);margin:35px 0}.hero-copy{display:block}.hero-copy .button{margin-top:22px}.hero-topline{font-size:.75rem}.hero-topline .eyebrow{font-size:.75rem}.section{padding-block:65px}h2{font-size:clamp(4.5rem,16vw,7rem)}.section-heading{display:block}.section-heading>p{margin-top:25px}.project-grid{grid-template-columns:1fr}.project-card:first-child{grid-column:auto}.project-image img{aspect-ratio:16/9}.project-caption h3{font-size:1.2rem}.about-grid,.concept-grid,.services-grid{grid-template-columns:1fr;gap:35px}.about-art{max-width:430px}.about-copy h2,.concept-grid h2{font-size:clamp(4.5rem,17vw,7rem)}.process-steps{grid-template-columns:1fr;gap:28px;margin-bottom:40px}.price-card{grid-template-columns:1fr auto;gap:14px}.price-card h3{grid-column:1/-1}.price-card>p:not(.price):not(.price-includes){grid-column:1/-1;grid-row:2}.price-card .price{grid-column:1/-1;grid-row:3}.price-card .price-includes{grid-column:1/-1;grid-row:4}.price-card .text-link{grid-column:1/-1;grid-row:5;margin-top:6px}.specialty-strip>.wrap{flex-wrap:wrap;justify-content:center;gap:18px}.contact h2{font-size:clamp(5rem,19vw,9rem)}.hero-foot{flex-wrap:wrap}.hero-video figcaption{font-size:.75rem}.services-grid h2,#experience .section-heading h2{font-size:clamp(4.5rem,16vw,7rem)}.footer-bottom>.location-clock{flex-wrap:wrap}}
 @media(prefers-reduced-motion:no-preference){.intro-reveal{animation:intro-in .7s ease-out both}@keyframes intro-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
 
+
+/* About now introduces the designer before the featured portfolio. */
+#home{padding-bottom:58px}
+#home .hero-intro{margin-bottom:0}
+#about{padding-top:0;border:0}
+.about-label-row{background:#000;color:#fff;padding:24px 0;margin-bottom:65px}
+.about-label-row .eyebrow{color:#fff;margin:0;font-size:1rem;line-height:1.5}
+.about-copy h2{color:#181a18}
+.about-copy p:not(.eyebrow),.about-copy p.lead{color:#474b42}
+.featured-section{padding-top:42px}
+.featured-section .featured-label{font-family:ReferenceMono,monospace;font-size:.875rem;line-height:1.5;letter-spacing:0;color:#fff;margin-bottom:18px}
+.featured-section .hero-foot{margin-bottom:0}
+.featured-video-frame{aspect-ratio:16/9!important}
+.hero-video .featured-video-frame video{object-fit:contain}
+.hero-video .video-play-status:not(.sr-only){padding:0 24px 20px;color:#fff}
+html{scroll-padding-top:24px}
+@media(max-width:760px){#home{padding-bottom:40px}.about-label-row{padding:19px 0;margin-bottom:35px}.featured-section{padding-top:28px}.featured-section .featured-label{font-size:.8125rem}.about-grid{gap:32px}.about-copy h2{margin-bottom:22px}}

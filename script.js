@@ -214,7 +214,9 @@ if (featuredVideo && soundPlayButton) {
   }
   soundPlayButton.addEventListener("click", playWithSound);
   featuredVideo.addEventListener("play", () => { soundPlayButton.hidden = true; status.textContent = ""; });
-  featuredVideo.addEventListener("error", () => { status.textContent = "The video could not load. Please refresh the page."; });
+  function showVideoError() { soundPlayButton.hidden = true; status.classList.remove("sr-only"); status.textContent = "The video could not load. Please refresh the page or try again shortly."; }
+  featuredVideo.addEventListener("error", showVideoError);
+  featuredVideo.querySelector("source")?.addEventListener("error", showVideoError);
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   function applyMotionPreference() {
     if (motionPreference.matches) { featuredVideo.autoplay = false; featuredVideo.pause(); soundPlayButton.hidden = false; }
